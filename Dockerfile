@@ -31,26 +31,18 @@ RUN npx vite build
 
 # --- Stage 2: Build the Go binary ---
 # Use BUILDPLATFORM so go mod download runs natively; cross-compile via TARGETOS/TARGETARCH.
-FROM --platform=$BUILDPLATFORM golang:1.26-alpine AS go-builder
+FROM --platform=$BUILDPLATFORM golang:1.27.5-alpine AS go-builder
 
 ARG TARGETOS TARGETARCH
 ARG VERSION=dev
 ARG COMMIT=unknown
 ARG BUILD_DATE=unknown
-ARG GITHUB_TOKEN
 
-# GoCodeAlone modules are private; bypass proxy/sumdb.
-ENV GOPRIVATE=github.com/GoCodeAlone/* \
-    GONOSUMCHECK=github.com/GoCodeAlone/*
+# Go dependencies are public and use the standard module proxy and checksum database.
 
 RUN apk add --no-cache git ca-certificates
 
 WORKDIR /build
-
-# Configure git to use GitHub token for private repos
-RUN if [ -n "$GITHUB_TOKEN" ]; then \
-      git config --global url."https://${GITHUB_TOKEN}@github.com/".insteadOf "https://github.com/"; \
-    fi
 
 # Cache dependency downloads
 COPY go.mod go.sum ./
