@@ -18,6 +18,12 @@ Built on [GoCodeAlone/workflow](https://github.com/GoCodeAlone/workflow).
 
 ## Quick Start
 
+Building from source requires Go 1.27.2 or newer; CI and release builds use Go 1.27.5.
+The default Ratchet database is SQLite. For custom Workflow configurations that use
+PostgreSQL, the selected pgx driver supports PostgreSQL 15 or newer. Its `verify-ca`
+mode now verifies the server hostname with system roots when no root certificate is
+configured; review custom TLS and connection parameters before upgrading.
+
 ```bash
 # Clone and build
 git clone https://github.com/GoCodeAlone/ratchet.git
